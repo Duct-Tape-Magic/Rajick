@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rajick Supplies — 3D Printing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F4EFE7;
+    --paper-2:#EDE6DA;
+    --card:#FBF8F2;
+    --ink:#26211B;
+    --ink-soft:#6B6358;
+    --line:#DDD3C4;
+    --clay:#CC785C;
+    --clay-deep:#B5604A;
+    --clay-wash:#F2E2D9;
+    --shadow:rgba(38,33,27,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Hanken Grotesk',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(circle at 1px 1px, rgba(38,33,27,.03) 1px, transparent 0);
+    background-size:22px 22px;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+  a{color:inherit;text-decoration:none}
+
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(244,239,231,.82);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{display:flex;align-items:center;gap:12px;font-family:'Fraunces',serif;font-size:1.45rem;font-weight:600;letter-spacing:-.01em}
+  .mark{width:34px;height:34px;border-radius:9px;background:var(--clay);display:grid;place-items:center;flex:none;box-shadow:0 2px 8px rgba(204,120,92,.35)}
+  .mark svg{width:20px;height:20px}
+  .nav-links{display:flex;align-items:center;gap:8px}
+  .nav-links a{padding:8px 14px;border-radius:999px;font-size:.95rem;color:var(--ink-soft);transition:.2s}
+  .nav-links a:hover{color:var(--ink);background:var(--paper-2)}
+  .btn{
+    font-family:inherit;font-size:.95rem;font-weight:500;cursor:pointer;
+    border:none;border-radius:999px;padding:10px 20px;transition:.2s;
+  }
+  .btn-primary{background:var(--clay);color:#fff;box-shadow:0 2px 10px rgba(204,120,92,.3)}
+  .btn-primary:hover{background:var(--clay-deep);transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .btn-ghost:hover{background:var(--paper-2)}
+
+  /* Hero */
+  .hero{padding:80px 0 56px;position:relative}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--clay-deep);background:var(--clay-wash);padding:6px 14px;border-radius:999px;font-weight:600;margin-bottom:24px}
+  .hero h1{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.04;letter-spacing:-.02em;max-width:14ch}
+  .hero h1 em{font-style:italic;color:var(--clay-deep)}
+  .hero p{margin-top:22px;font-size:1.18rem;color:var(--ink-soft);max-width:46ch}
+  .hero-actions{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
+  .stats{margin-top:56px;display:flex;gap:48px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:28px}
+  .stat .n{font-family:'Fraunces',serif;font-size:1.9rem;font-weight:600}
+  .stat .l{font-size:.9rem;color:var(--ink-soft)}
+
+  /* Shop */
+  .shop{padding:24px 0 96px}
+  .shop-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+  .shop-head h2{font-family:'Fraunces',serif;font-weight:500;font-size:2rem;letter-spacing:-.01em}
+  .shop-head p{color:var(--ink-soft);font-size:.98rem}
+  .filters{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{font-family:inherit;font-size:.85rem;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink-soft);padding:7px 15px;border-radius:999px;transition:.2s}
+  .chip:hover{border-color:var(--clay)}
+  .chip.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    display:flex;flex-direction:column;transition:.25s;position:relative;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 14px 34px var(--shadow);border-color:#cfc4b2}
+  .thumb{aspect-ratio:4/3;background:var(--paper-2);overflow:hidden;position:relative}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb .ph{width:100%;height:100%;display:grid;place-items:center;color:#bcae99}
+  .thumb .ph svg{width:54px;height:54px;opacity:.6}
+  .badge{position:absolute;top:12px;left:12px;background:rgba(251,248,242,.92);backdrop-filter:blur(4px);color:var(--clay-deep);font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:5px 11px;border-radius:999px}
+  .card-body{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1}
+  .card-body h3{font-family:'Fraunces',serif;font-weight:600;font-size:1.18rem;letter-spacing:-.01em;line-height:1.2}
+  .card-body .desc{color:var(--ink-soft);font-size:.92rem;margin-top:8px;flex:1}
+  .card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:16px}
+  .price{font-family:'Fraunces',serif;font-size:1.35rem;font-weight:600}
+  .price span{font-size:.82rem;color:var(--ink-soft);font-family:'Hanken Grotesk';font-weight:500}
+  .del{background:none;border:none;cursor:pointer;color:#c4b8a6;padding:6px;border-radius:8px;transition:.2s;line-height:0}
+  .del:hover{color:var(--clay-deep);background:var(--clay-wash)}
+  .del svg{width:18px;height:18px}
+
+  .empty{grid-column:1/-1;text-align:center;padding:72px 24px;border:1.5px dashed var(--line);border-radius:18px;color:var(--ink-soft)}
+  .empty svg{width:48px;height:48px;opacity:.4;margin-bottom:14px}
+  .empty h3{font-family:'Fraunces',serif;color:var(--ink);font-weight:500;font-size:1.3rem;margin-bottom:6px}
+
+  /* Modal */
+  .overlay{position:fixed;inset:0;background:rgba(38,33,27,.42);backdrop-filter:blur(3px);z-index:100;display:none;align-items:center;justify-content:center;padding:24px;opacity:0;transition:opacity .2s}
+  .overlay.open{display:flex;opacity:1}
+  .modal{background:var(--card);border-radius:22px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;box-shadow:0 30px 70px rgba(38,33,27,.3);transform:translateY(12px);transition:transform .25s}
+  .overlay.open .modal{transform:translateY(0)}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;padding:26px 28px 0}
+  .modal-head h2{font-family:'Fraunces',serif;font-weight:500;font-size:1.6rem;letter-spacing:-.01em}
+  .modal-head p{color:var(--ink-soft);font-size:.92rem;margin-top:4px}
+  .close{background:none;border:none;cursor:pointer;color:var(--ink-soft);padding:6px;border-radius:8px;line-height:0}
+  .close:hover{background:var(--paper-2)}
+  .close svg{width:22px;height:22px}
+  form{padding:22px 28px 28px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:.85rem;font-weight:600;margin-bottom:7px}
+  .field label .opt{color:var(--ink-soft);font-weight:400}
+  .field input,.field textarea,.field select{
+    width:100%;font-family:inherit;font-size:.95rem;color:var(--ink);
+    background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:11px 14px;transition:.2s;
+  }
+  .field textarea{resize:vertical;min-height:80px}
+  .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--clay);box-shadow:0 0 0 3px var(--clay-wash)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .form-actions{display:flex;gap:12px;margin-top:22px}
+  .form-actions .btn{flex:1}
+
+  footer{border-top:1px solid var(--line);padding:36px 0;color:var(--ink-soft);font-size:.9rem}
+  .footer-in{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+
+  .toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--paper);padding:13px 22px;border-radius:999px;font-size:.92rem;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.3s;z-index:200}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* Editable text affordance */
+  [data-ed],.card [contenteditable]{outline:none;border-radius:6px;transition:box-shadow .15s,background .15s}
+  [data-ed]:hover,.card [contenteditable]:hover{box-shadow:0 0 0 2px var(--clay-wash);cursor:text}
+  [data-ed]:focus,.card [contenteditable]:focus{box-shadow:0 0 0 2px var(--clay);background:rgba(204,120,92,.06);cursor:text}
+  .edit-hint{position:fixed;left:24px;bottom:24px;z-index:90;display:flex;align-items:center;gap:9px;background:var(--ink);color:var(--paper);font-size:.85rem;padding:9px 9px 9px 15px;border-radius:999px;box-shadow:0 8px 24px rgba(38,33,27,.25);transition:opacity .3s,transform .3s}
+  .edit-hint svg{width:15px;height:15px;flex:none}
+  .edit-hint button{background:none;border:none;color:var(--paper);opacity:.55;cursor:pointer;font-size:1.25rem;line-height:.6;padding:0 5px}
+  .edit-hint button:hover{opacity:1}
+  .edit-hint.gone{opacity:0;transform:translateY(14px);pointer-events:none}
+
+  @media(max-width:560px){
+    .nav-links .hide-sm{display:none}
+    .row{grid-template-columns:1fr}
+    .stats{gap:28px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12.01l8.73-5.05M12 22.08V12"/></svg>
+      </span>
+      <span data-ed="brand">Rajick Supplies</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#shop" class="hide-sm">Shop</a>
+      <a href="#about" class="hide-sm">About</a>
+      <button class="btn btn-primary" onclick="openModal()">+ Post an item</button>
+    </nav>
+  </div>
+</header>
+
+<a id="top"></a>
+<section class="hero wrap">
+  <span class="eyebrow">● <span data-ed="eyebrow">Custom 3D printing studio</span></span>
+  <h1 data-ed="headline">Printed to order, <em>made to last.</em></h1>
+  <p data-ed="herotext">Rajick Supplies designs and prints durable parts, prototypes, and one-of-a-kind objects. Browse the catalog or list your own creation.</p>
+  <div class="hero-actions">
+    <a href="#shop"><button class="btn btn-primary">Browse the shop</button></a>
+    <button class="btn btn-ghost" onclick="openModal()">Post an item for sale</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="n" id="stat-count">0</div><div class="l" data-ed="stat1l">Items listed</div></div>
+    <div class="stat"><div class="n" data-ed="stat2n">0.1mm</div><div class="l" data-ed="stat2l">Layer precision</div></div>
+    <div class="stat"><div class="n" data-ed="stat3n">PLA · PETG · ABS</div><div class="l" data-ed="stat3l">Materials on hand</div></div>
+  </div>
+</section>
+
+<section class="shop wrap" id="shop">
+  <div class="shop-head">
+    <div>
+      <h2 data-ed="shoptitle">The catalog</h2>
+      <p data-ed="shopsub">Every piece printed in-house at the Rajick studio.</p>
+    </div>
+    <div class="filters" id="filters"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<footer id="about">
+  <div class="wrap footer-in">
+    <div>© <span id="yr"></span> <span data-ed="foot1">Rajick Supplies — custom additive manufacturing.</span></div>
+    <div data-ed="foot2">hello@rajicksupplies.com</div>
+  </div>
+</footer>
+
+<!-- Post modal -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h2 data-ed="modaltitle">List a new item</h2>
+        <p data-ed="modalsub">Add a printed product to the catalog.</p>
+      </div>
+      <button class="close" onclick="closeModal()" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <form id="postForm">
+      <div class="field">
+        <label>Item name</label>
+        <input id="f-name" required maxlength="60" placeholder="e.g. Hexagon planter pot">
+      </div>
+      <div class="row">
+        <div class="field">
+          <label>Price (USD)</label>
+          <input id="f-price" required type="number" min="0" step="0.01" placeholder="24.00">
+        </div>
+        <div class="field">
+          <label>Category</label>
+          <select id="f-cat">
+            <option>Home &amp; Decor</option>
+            <option>Functional Parts</option>
+            <option>Prototyping</option>
+            <option>Toys &amp; Games</option>
+            <option>Art &amp; Sculpture</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Description</label>
+        <textarea id="f-desc" maxlength="220" placeholder="Material, dimensions, finish, lead time…"></textarea>
+      </div>
+      <div class="field">
+        <label>Image URL <span class="opt">— optional</span></label>
+        <input id="f-img" type="url" placeholder="https://…">
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+        <button type="submit" class="btn btn-primary">Publish listing</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="edit-hint" id="editHint">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+  Click any text to edit it
+  <button onclick="document.getElementById('editHint').classList.add('gone')" aria-label="Dismiss">×</button>
+</div>
+
+<script>
+const KEY = 'rajick:items';
+let items = [];
+let activeFilter = 'All';
+
+const boxIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12.01l8.73-5.05M12 22.08V12"/></svg>';
+const trashIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>';
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+async function load(){
+  try{
+    const res = await window.storage.get(KEY, true);
+    items = res && res.value ? JSON.parse(res.value) : [];
+  }catch(e){ items = []; }
+  if(!items.length) items = seed();
+  render();
+}
+
+function seed(){
+  return [
+    {id:id(),name:'Hexagon Planter Pot',price:22,cat:'Home & Decor',desc:'Self-watering geometric planter in matte sage PETG. 12cm, drainage tray included.',img:''},
+    {id:id(),name:'Cable Management Hub',price:14.5,cat:'Functional Parts',desc:'Desk-edge clip that routes up to six cables. PLA, holds firm with 3M backing.',img:''},
+    {id:id(),name:'Articulated Dragon',price:34,cat:'Toys & Games',desc:'Print-in-place flexible dragon, 28cm. Every segment moves. Color of your choice.',img:''},
+  ];
+}
+
+function id(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+
+async function save(){
+  try{ await window.storage.set(KEY, JSON.stringify(items), true); }
+  catch(e){ console.error('save failed', e); }
+}
+
+function render(){
+  const grid = document.getElementById('grid');
+  document.getElementById('stat-count').textContent = items.length;
+  renderFilters();
+
+  const list = activeFilter==='All' ? items : items.filter(i=>i.cat===activeFilter);
+
+  if(!list.length){
+    grid.innerHTML = `<div class="empty">${boxIcon}<h3>Nothing here yet</h3><p>Be the first to list a printed item in this category.</p></div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(i=>`
+    <article class="card">
+      <div class="thumb">
+        ${i.img ? `<img src="${esc(i.img)}" alt="${esc(i.name)}" onerror="this.parentNode.innerHTML='<div class=ph>${boxIcon.replace(/"/g,'&quot;')}</div>'">` : `<div class="ph">${boxIcon}</div>`}
+        <span class="badge">${esc(i.cat)}</span>
+      </div>
+      <div class="card-body">
+        <h3 contenteditable="true" data-id="${i.id}" data-field="name">${esc(i.name)}</h3>
+        <p class="desc" contenteditable="true" data-id="${i.id}" data-field="desc">${esc(i.desc)||'Custom printed to order.'}</p>
+        <div class="card-foot">
+          <div class="price">$<span contenteditable="true" data-id="${i.id}" data-field="price">${fmt(i.price)}</span> <span>USD</span></div>
+          <button class="del" title="Remove listing" onclick="del('${i.id}')">${trashIcon}</button>
+        </div>
+      </div>
+    </article>`).join('');
+}
+
+function renderFilters(){
+  const cats = ['All', ...Array.from(new Set(items.map(i=>i.cat)))];
+  document.getElementById('filters').innerHTML = cats.map(c=>
+    `<button class="chip ${c===activeFilter?'active':''}" onclick="setFilter('${c.replace(/'/g,"\\'")}')">${esc(c)}</button>`
+  ).join('');
+}
+
+function setFilter(c){ activeFilter=c; render(); }
+
+async function del(itemId){
+  items = items.filter(i=>i.id!==itemId);
+  await save(); render(); toast('Listing removed');
+}
+
+function openModal(){ document.getElementById('overlay').classList.add('open'); }
+function closeModal(){ document.getElementById('overlay').classList.remove('open'); }
+document.getElementById('overlay').addEventListener('click', e=>{ if(e.target.id==='overlay') closeModal(); });
+
+document.getElementById('postForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const item = {
+    id:id(),
+    name:val('f-name').trim(),
+    price:parseFloat(val('f-price'))||0,
+    cat:val('f-cat'),
+    desc:val('f-desc').trim(),
+    img:val('f-img').trim()
+  };
+  items.unshift(item);
+  await save();
+  activeFilter='All';
+  render();
+  e.target.reset();
+  closeModal();
+  toast('Listing published');
+  document.getElementById('shop').scrollIntoView({behavior:'smooth'});
+});
+
+function val(id){ return document.getElementById(id).value; }
+function fmt(n){ return Number(n).toFixed(2).replace(/\.00$/,''); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+let toastT;
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+/* ---- Editable site text ---- */
+const TEXTKEY='rajick:text';
+
+async function loadText(){
+  let map={};
+  try{ const r=await window.storage.get(TEXTKEY,true); map=r&&r.value?JSON.parse(r.value):{}; }
+  catch(e){ map={}; }
+  document.querySelectorAll('[data-ed]').forEach(el=>{
+    const k=el.getAttribute('data-ed');
+    if(map[k]!=null) el.innerHTML=map[k];
+  });
+}
+
+let textT;
+async function saveText(){
+  const map={};
+  document.querySelectorAll('[data-ed]').forEach(el=>{ map[el.getAttribute('data-ed')]=el.innerHTML; });
+  clearTimeout(textT);
+  textT=setTimeout(async()=>{
+    try{ await window.storage.set(TEXTKEY,JSON.stringify(map),true); }catch(e){}
+  },300);
+}
+
+function initEditable(){
+  // static page text
+  document.querySelectorAll('[data-ed]').forEach(el=>{
+    el.setAttribute('contenteditable','true');
+    el.addEventListener('blur',()=>{ saveText(); toast('Text saved'); });
+    if(el.closest('a')) el.addEventListener('click',e=>e.preventDefault());
+  });
+  // paste as plain text everywhere
+  document.addEventListener('paste',e=>{
+    const t=document.activeElement;
+    if(t && t.isContentEditable){
+      e.preventDefault();
+      const text=(e.clipboardData||window.clipboardData).getData('text/plain');
+      document.execCommand('insertText',false,text);
+    }
+  });
+  // inline edits on item cards (delegated, survives re-render)
+  document.getElementById('grid').addEventListener('focusout',e=>{
+    const el=e.target;
+    if(!el.dataset || !el.dataset.field) return;
+    const it=items.find(x=>x.id===el.dataset.id);
+    if(!it) return;
+    const f=el.dataset.field;
+    if(f==='price'){ it.price=parseFloat(el.textContent.replace(/[^0-9.]/g,''))||0; el.textContent=fmt(it.price); }
+    else { it[f]=el.textContent.trim(); }
+    save(); toast('Listing saved');
+  });
+}
+
+initEditable();
+loadText();
+load();
+</script>
+</body>
+</html>
